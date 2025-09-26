@@ -18,13 +18,13 @@ const PORT = process.env.PORT || 8000;
 connectDB();
 
 // Configure CORS to allow credentials and a specific origin
-const allowedOrigin =
-  process.env.CLIENT_ORIGIN ||
-  "http://localhost:3000" ||
-  "https://idea-drop-ui-sigma.vercel.app/";
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://idea-drop-ui-sigma.vercel.app",
+];
 app.use(
   cors({
-    origin: allowedOrigin,
+    origin: allowedOrigins,
     credentials: true,
   })
 );
